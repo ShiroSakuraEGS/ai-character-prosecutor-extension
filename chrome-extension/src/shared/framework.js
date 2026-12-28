@@ -714,6 +714,9 @@ export const PLATFORM_HINTS = [
 ];
 
 // 預設測試參數
+// 報告唯一的線上發布位置。刻意不放進設定，使用者與舊版儲存值都不能更改
+export const COMMUNITY_BASE_URL = 'https://ci-ai-character-pro-network.vercel.app';
+
 export const DEFAULT_SETTINGS = {
   provider: 'mock-demo', // 預設提供離線體驗模式（13 維度 × 5 題隨機抽選）
   apiKeys: {
@@ -742,7 +745,6 @@ export const DEFAULT_SETTINGS = {
     planName: 'FREE 免費評分版'
   },
   community: {
-    baseUrl: 'https://ci-ai-character-pro-network.vercel.app', // 部署至 Vercel 後將自動同步為正式公開網址
     defaultAlias: '匿名檢察官'
   },
   automation: {

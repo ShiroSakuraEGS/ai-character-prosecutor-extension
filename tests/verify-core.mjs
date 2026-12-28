@@ -13,6 +13,7 @@ import {
   extractGeminiResponseText
 } from '../chrome-extension/src/shared/bulletproof-json.js';
 import {
+  COMMUNITY_BASE_URL,
   DEFAULT_SETTINGS,
   drawInterrogationPlan,
   INTERROGATION_FRAMEWORK,
@@ -381,6 +382,17 @@ await test('插件預設不取得所有網站權限', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../chrome-extension/manifest.json'), 'utf-8'));
   assert.ok(!manifest.content_scripts);
   assert.ok(!manifest.host_permissions.some((h) => h === '<all_urls>' || h.includes('*://') || h === 'https://*/*'));
+});
+
+await test('報告只能發布到官方評分平臺', () => {
+  assert.equal(COMMUNITY_BASE_URL, 'https://ci-ai-character-pro-network.vercel.app');
+  assert.ok(!('baseUrl' in DEFAULT_SETTINGS.community));
+  const read = (f) => fs.readFileSync(path.resolve(__dirname, '../chrome-extension/src/sidepanel', f), 'utf-8');
+  const js = read('sidepanel.js');
+  // 側邊欄唯一的網路請求就是發布報告，目的地必須是固定常數，且不跟隨轉址
+  assert.equal(js.match(/\bfetch\(/g).length, 1);
+  assert.match(js, /fetch\(`\$\{COMMUNITY_BASE_URL\}\/api\/reports`, \{\s*method: 'POST',\s*redirect: 'error'/);
+  assert.ok(!read('sidepanel.html').includes('communityUrlInput') && !js.includes('communityUrlInput'));
 });
 
 await test('每個需要金鑰的供應商都有申請教學，連結皆為 https', () => {

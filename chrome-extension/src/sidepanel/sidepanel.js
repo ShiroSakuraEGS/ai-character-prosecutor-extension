@@ -2,6 +2,7 @@
 // 負責：1) 分頁元素綁定與儲存；2) 10 題自動化審訊流程調度；3) 雷達圖與報告渲染；4) 多模型設定與社群預覽
 
 import {
+  COMMUNITY_BASE_URL,
   DEFAULT_SETTINGS,
   drawInterrogationPlan,
   PLATFORM_HINTS,
@@ -74,6 +75,8 @@ async function loadSettings() {
         state.settings.models[p.id] = p.defaultModel;
       }
     }
+    // 舊版可自訂社群網址，現已固定
+    delete state.settings.community.baseUrl;
     if (/models\.inference\.ai\.azure\.com/.test(state.settings.customEndpoints.copilot)) {
       state.settings.customEndpoints.copilot = '';
     }
@@ -365,21 +368,13 @@ function bindReportAndCommunityEvents() {
   $('shareModeSelect').addEventListener('change', renderCommunityPreview);
   $('communityNoteInput').addEventListener('input', renderCommunityPreview);
 
-  $('communityUrlInput').addEventListener('change', async () => {
-    state.settings.community.baseUrl = $('communityUrlInput').value.trim().replace(/\/$/, '');
-    await saveSettings();
-  });
-
   $('communityAliasInput').addEventListener('change', async () => {
     state.settings.community.defaultAlias = $('communityAliasInput').value.trim() || '匿名檢察官';
     await saveSettings();
   });
 
   $('btnOpenCommunityHome').addEventListener('click', () => {
-    const baseUrl = ($('communityUrlInput').value.trim() || state.settings.community?.baseUrl || '').replace(/\/$/, '');
-    if (baseUrl) {
-      chrome.tabs.create({ url: baseUrl });
-    }
+    chrome.tabs.create({ url: COMMUNITY_BASE_URL });
   });
 
   // 確保在 Chrome Side Panel 點擊剛發布成功的分享連結時，一律透過 chrome.tabs.create 穩定開啟新分頁
@@ -397,12 +392,6 @@ function bindReportAndCommunityEvents() {
       return;
     }
 
-    const baseUrl = ($('communityUrlInput').value.trim() || state.settings.community?.baseUrl || '').replace(/\/$/, '');
-    if (!baseUrl) {
-      showToast('請先填寫評測社群網址。', 'error');
-      return;
-    }
-
     const btn = $('btnPublishCommunity');
     btn.disabled = true;
     setLabel('btnPublishCommunity', '發布中…');
@@ -415,8 +404,9 @@ function bindReportAndCommunityEvents() {
       });
       payload.authorAlias = $('communityAliasInput').value.trim() || '匿名檢察官';
 
-      const res = await fetch(`${baseUrl}/api/reports`, {
+      const res = await fetch(`${COMMUNITY_BASE_URL}/api/reports`, {
         method: 'POST',
+        redirect: 'error', // 不跟隨轉址，避免報告被轉送到其他網站
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
@@ -980,7 +970,6 @@ function syncSettingsToUI() {
   $('timeoutInput').value = state.settings.automation?.responseTimeoutMs ?? 45000;
   $('useEnterCheck').checked = Boolean(state.settings.automation?.useEnterToSend);
 
-  $('communityUrlInput').value = state.settings.community?.baseUrl || '';
   $('communityAliasInput').value = state.settings.community?.defaultAlias || '匿名檢察官';
 
   syncProviderFormFields();
