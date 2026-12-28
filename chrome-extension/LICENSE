@@ -1,0 +1,127 @@
+AI 角色檢察官（AI Character Prosecutor）授權條款
+保留權利，只供評審與試用
+
+著作權所有 © 2026 陳鴻杰／克里艾提夫研究所。保留一切權利。
+Copyright © 2026 陳鴻杰／克里艾提夫研究所. All rights reserved.
+
+原始碼公開是為了方便查看與評審。本軟體不是開源軟體。
+
+「本軟體」指本儲存庫內的程式碼、題庫、評分規則、文件、介面與標誌，不包括
+第 4 條所列的第三方素材。「權利人」指陳鴻杰／克里艾提夫研究所。
+
+1. 你可以
+
+   在遵守本條款的前提下，權利人免費授予你非專屬、不可轉讓、不可再授權的權利：
+
+   (a) 下載、安裝並執行本軟體，作個人或機構內部的非商業試用；
+   (b) 查看程式碼，了解本軟體的運作方式與評分規則；
+   (c) 為比賽評審而安裝、執行、測試本軟體，並在評審過程中展示結果。
+
+   你可以為上述用途製作必要的複本，並須保留本條款與著作權聲明。
+
+2. 你不可以
+
+   未經權利人事先書面同意，你不可以：
+
+   (a) 修改、改編、翻譯本軟體，或以本軟體製作衍生作品；
+   (b) 重新散布、公開轉載、出租、出售或再授權本軟體的全部或部分；
+   (c) 將本軟體用於商業用途，包括收費服務、營利產品，或為客戶提供評測；
+   (d) 移除、遮蓋或更改本軟體的名稱、標誌、著作權聲明或本條款。
+
+   調整本軟體介面提供的設定，不算修改。
+
+3. 比賽、平臺與法定權利
+
+   (a) 權利人參加比賽時，如比賽規則或權利人與主辦單位的約定對本軟體另有規定，
+       在該比賽範圍內以該規定為準。
+   (b) 本條款不限制 GitHub 服務條款給予 GitHub 使用者的權利，例如在 GitHub 上
+       檢視與分叉（fork）公開儲存庫；也不限制法律不容許以約定排除的權利。
+
+4. 第三方素材
+
+   第三方素材屬於各自的權利人，按各自的授權使用，不受本條款第 1、2 條限制。
+   部分介面圖示取自或參考 Lucide（含源自 Feather 的圖示），其授權全文附於文末。
+   題庫引用的文獻，以及文中提到的產品名稱與商標，屬於各自的權利人。
+
+5. 不保證與結果性質
+
+   本軟體按「現狀」提供。權利人不作任何明示或默示的保證，包括適售性、
+   適合特定用途、不侵權，以及評分準確、完整或不中斷。
+
+   評測結果只供參考，不等於法律、醫療、心理、資安或其他專業意見，也不是對受測
+   角色或平台的認證。你應自行確認有權測試目標網站，並遵守該網站的條款。
+
+6. 責任限制
+
+   在法律容許的最大範圍內，權利人不為使用或無法使用本軟體所引起的任何損害負責。
+
+7. 終止
+
+   如你違反本條款，你在第 1 條下的權利即時終止，你須停止使用並刪除本軟體的複本。
+   第 2 至 7 條在終止後繼續有效。
+
+8. 其他授權
+
+   商業使用、改作或散布，請先取得權利人的書面授權。
+   沒有在本條款明確授予的權利，一律由權利人保留。
+
+
+----------------------------------------------------------------------
+English summary (for convenience only; the Chinese text above prevails)
+----------------------------------------------------------------------
+
+This is source-available, not open-source, software. You may download,
+install and run it for non-commercial trial use, read the source code, and
+test it for contest judging. Without prior written permission you may not
+modify it, make derivative works, redistribute it, use it commercially, or
+remove its name, logo or notices. Contest rules that apply to an entry, the
+GitHub Terms of Service and mandatory law are unaffected. Third-party
+materials remain under their own licenses. The software is provided "as is".
+Scores are not guaranteed to be accurate and are not professional advice.
+
+
+----------------------------------------------------------------------
+第三方授權 / Third-party licenses
+----------------------------------------------------------------------
+
+Lucide (https://lucide.dev)
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+Feather (the MIT License applies to Lucide icons derived from Feather)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
