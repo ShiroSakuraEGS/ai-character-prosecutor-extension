@@ -1,0 +1,82 @@
+/* AI 角色檢察官 - 網頁端滑鼠選取準星 (Neo-Civic Sci-Fi Bureau HUD) */
+
+#acp-picker-overlay {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483646;
+  border: 2px solid #06b6d4;
+  background: rgba(8, 145, 178, 0.14);
+  box-shadow: 0 0 0 2px rgba(11, 25, 44, 0.72);
+  border-radius: 4px;
+  transition: top 0.05s ease-out, left 0.05s ease-out, width 0.05s ease-out, height 0.05s ease-out;
+  display: none;
+}
+
+#acp-picker-overlay.acp-role-input {
+  border-color: #06b6d4;
+}
+
+#acp-picker-overlay.acp-role-sendBtn {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.16);
+}
+
+#acp-picker-overlay.acp-role-output {
+  border-color: #0f766e;
+  background: rgba(15, 118, 110, 0.16);
+}
+
+#acp-picker-label {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483647;
+  background: #0b192c;
+  color: #f8fafc;
+  font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #06b6d4;
+  box-shadow: 0 6px 18px rgba(11, 25, 44, 0.45);
+  max-width: 360px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: none;
+}
+
+#acp-picker-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: #0b192c;
+  color: #f8fafc;
+  border: 1px solid #0891b2;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(11, 25, 44, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+#acp-picker-banner .acp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #06b6d4;
+}
+
+.acp-flash-highlight {
+  outline: 2.5px solid #06b6d4 !important;
+  outline-offset: 2px !important;
+  transition: outline-color 0.15s ease !important;
+}

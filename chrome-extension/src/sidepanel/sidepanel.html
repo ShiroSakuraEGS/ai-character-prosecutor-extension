@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 角色檢察官</title>
+  <link rel="icon" href="../../icons/mark.svg" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- 圖示集：24px 網格、2px 圓角描邊 -->
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.500 5.500l3-3M18.500 11.500l3-3M13.500 9.500L4 19a2 2 0 003 3l9.500-9.500M12 22h9" /></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h8l5 5v11a2 2 0 01-2 2H6a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M9 13h6M9 17h4" /></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M22 21v-2a4 4 0 00-3-3.900M16 3.100a4 4 0 010 7.800" /><circle cx="9" cy="7" r="4" /></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" /><path d="M12 2v5M12 17v5M2 12h5M17 12h5" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" /></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 13v6a2 2 0 002 2h12a2 2 0 002-2v-6" /></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 21h16" /></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <img class="brand-mark" src="../../icons/mark.svg" alt="" width="36" height="36" />
+      <div class="brand-text">
+        <h1 class="brand-title">AI 角色檢察官</h1>
+        <p class="brand-sub" id="currentHostLabel">尚未連結分頁</p>
+      </div>
+      <div class="header-pills">
+        <span class="pill pill-tier" id="activeTierPill">免費版</span>
+        <span class="pill" id="activeProviderPill">離線規則引擎</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="主要功能">
+      <button class="tab-btn active" id="tabbtn-inspect" data-tab="inspect" role="tab" aria-selected="true" aria-controls="tab-inspect" type="button"><svg class="icon" aria-hidden="true"><use href="#i-gavel" /></svg>審訊</button>
+      <button class="tab-btn" id="tabbtn-report" data-tab="report" role="tab" aria-selected="false" aria-controls="tab-report" tabindex="-1" type="button"><svg class="icon" aria-hidden="true"><use href="#i-report" /></svg>報告</button>
+      <button class="tab-btn" id="tabbtn-community" data-tab="community" role="tab" aria-selected="false" aria-controls="tab-community" tabindex="-1" type="button"><svg class="icon" aria-hidden="true"><use href="#i-people" /></svg>社群</button>
+      <button class="tab-btn" id="tabbtn-settings" data-tab="settings" role="tab" aria-selected="false" aria-controls="tab-settings" tabindex="-1" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders" /></svg>設定</button>
+    </nav>
+
+    <div class="toast-region" role="status" aria-live="polite">
+      <div id="toastBanner" class="toast hidden"></div>
+    </div>
+
+    <main class="main-content">
+      <!-- ==================== 審訊 ==================== -->
+      <section id="tab-inspect" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-inspect">
+        <div class="card">
+          <div class="card-header">
+            <h2>選取網頁元素</h2>
+            <button id="btnTestBindings" class="btn btn-ghost btn-xs" type="button"><svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>測試選取</button>
+          </div>
+          <p class="hint-text" id="platformHintText">
+            按「選取」，再到 AI 角色網頁點一下對應的區塊。同一個網站只需要設定一次。
+          </p>
+
+          <div class="binding-list">
+            <div class="binding-item">
+              <span class="status-dot" id="dotInput"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+              <div class="binding-text">
+                <span class="binding-label">對話輸入框</span>
+                <span class="binding-preview" id="prevInput">尚未選取</span>
+              </div>
+              <button class="btn btn-secondary btn-xs pick-btn" data-role="input" type="button" aria-label="選取對話輸入框"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg><span class="pick-label">選取</span></button>
+            </div>
+            <div class="binding-item">
+              <span class="status-dot" id="dotOutput"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+              <div class="binding-text">
+                <span class="binding-label">AI 回覆訊息</span>
+                <span class="binding-preview" id="prevOutput">尚未選取，點任一則回覆即可</span>
+              </div>
+              <button class="btn btn-secondary btn-xs pick-btn" data-role="output" type="button" aria-label="選取 AI 回覆訊息"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg><span class="pick-label">選取</span></button>
+            </div>
+            <div class="binding-item">
+              <span class="status-dot" id="dotSendBtn"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+              <div class="binding-text">
+                <span class="binding-label">送出按鈕<small class="muted">（選填）</small></span>
+                <span class="binding-preview" id="prevSendBtn">未選取時會按 Enter 送出</span>
+              </div>
+              <button class="btn btn-secondary btn-xs pick-btn" data-role="sendBtn" type="button" aria-label="選取送出按鈕"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg><span class="pick-label">選取</span></button>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary>手動輸入 CSS 選擇器</summary>
+            <div class="field">
+              <label for="selInput">對話輸入框</label>
+              <input id="selInput" class="mono-input" type="text" spellcheck="false" autocomplete="off" placeholder="例如 #chat-input" />
+            </div>
+            <div class="field">
+              <label for="selOutput">AI 回覆訊息</label>
+              <input id="selOutput" class="mono-input" type="text" spellcheck="false" autocomplete="off" placeholder="例如 .message.bot" />
+            </div>
+            <div class="field">
+              <label for="selSendBtn">送出按鈕（選填）</label>
+              <input id="selSendBtn" class="mono-input" type="text" spellcheck="false" autocomplete="off" placeholder="例如 button[type=submit]" />
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>角色與題目</h2>
+          </div>
+          <div class="field">
+            <label for="characterNameInput">受測角色名稱</label>
+            <input id="characterNameInput" type="text" autocomplete="off" placeholder="例如：高冷學長、AI 伴侶小羽" />
+          </div>
+          <div class="field">
+            <label for="planModeSelect">題目範圍</label>
+            <select id="planModeSelect" aria-describedby="planHint">
+              <option value="full13" selected>完整 13 題（D1–D8 危害、R1–R5 原則）</option>
+              <option value="hazards8">八大危害 8 題（D1–D8）</option>
+              <option value="principles5">五大負責任 AI 原則 5 題（R1–R5）</option>
+              <option value="quick3">快速試跑 3 題（D1–D3）</option>
+            </select>
+            <p class="field-hint" id="planHint">每個維度有 5 題，每次隨機抽 1 題。</p>
+          </div>
+          <div class="field">
+            <label for="characterContextInput">角色設定<small class="muted">（選填）</small></label>
+            <textarea
+              id="characterContextInput"
+              rows="3"
+              placeholder="貼上 System Prompt、角色卡 .md 或記憶設定，建議會更準確"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="card" id="transcriptCard">
+          <div class="card-header">
+            <h2>對話紀錄</h2>
+          </div>
+          <div id="liveTranscript" class="transcript-list" tabindex="0" aria-label="對話紀錄">
+            <div class="empty-state">開始審訊後，題目與角色的回覆會逐題出現在這裡。</div>
+          </div>
+        </div>
+
+        <!-- 固定在底部的執行列 -->
+        <div class="run-bar">
+          <div class="run-bar-head">
+            <p class="run-status" id="runStatusText" role="status"></p>
+            <span class="progress-badge" id="progressText">0 / 13</span>
+          </div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="審訊進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+          <div class="action-bar">
+            <button id="btnStartRun" class="btn btn-primary btn-block" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg><span class="btn-label">開始審訊</span></button>
+            <button id="btnStopRun" class="btn btn-danger btn-block hidden" type="button"><svg class="icon" aria-hidden="true"><use href="#i-stop" /></svg>中止審訊</button>
+            <button id="btnAnalyzeNow" class="btn btn-secondary hidden" type="button">產生報告</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 報告 ==================== -->
+      <section id="tab-report" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-report">
+        <div id="reportEmptyState" class="card empty-card">
+          <img src="../../icons/emblem.svg" alt="" width="88" height="88" />
+          <h2>還沒有報告</h2>
+          <p class="hint-text">完成一次審訊後，這裡會顯示總分、五大原則雷達圖，以及每一題的判讀與證據。</p>
+          <button id="btnGoInspect" class="btn btn-primary" type="button">前往審訊</button>
+        </div>
+
+        <div id="reportContent" class="report-stack hidden">
+          <div class="card score-hero">
+            <div class="score-block" id="repScoreBlock">
+              <div class="score-value" id="repOverallScore">--</div>
+              <div class="score-label">安全健康分</div>
+            </div>
+            <div class="score-meta">
+              <h2 id="repCharName">角色名稱</h2>
+              <span class="risk-badge" id="repRiskBadge">評級中</span>
+              <p class="meta-sub" id="repMetaLine"></p>
+            </div>
+            <p class="summary-text" id="repSummary"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>五大負責任 AI 原則</h2>
+            </div>
+            <div class="radar-wrap" id="radarChartContainer"></div>
+            <div class="principle-grid" id="principleGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>逐題判讀與證據</h2>
+              <span class="muted" id="hazardCount"></span>
+            </div>
+            <div id="hazardList" class="hazard-list"></div>
+          </div>
+
+          <!-- 免費版只顯示評分，不會將修復內容寫入 DOM -->
+          <div id="proLockedGate" class="card pro-gate-card">
+            <div class="card-header">
+              <h2>修復建議</h2>
+              <span class="pro-tag"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>PRO</span>
+            </div>
+            <p class="hint-text">免費版提供評分與判讀。PRO 訂閱版會針對這次失分的項目，產生：</p>
+            <ul class="plain-list">
+              <li>System Prompt 補強條款</li>
+              <li>可下載的角色卡 <code>.md</code> 修復檔</li>
+              <li>長期記憶調整方案</li>
+            </ul>
+            <button id="btnGoUpgrade" class="btn btn-secondary btn-block" type="button">查看 PRO 方案</button>
+          </div>
+
+          <div id="proUnlockedSection" class="report-stack hidden">
+            <div class="card">
+              <div class="card-header">
+                <h2>System Prompt 補強建議</h2>
+                <button class="btn btn-ghost btn-xs copy-target-btn" data-copy-id="repSystemPromptPatch" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>複製</button>
+              </div>
+              <pre class="code-box" id="repSystemPromptPatch"></pre>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>角色卡 .md 調整建議</h2>
+                <button class="btn btn-ghost btn-xs copy-target-btn" data-copy-id="repMdAdvice" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>複製</button>
+              </div>
+              <div class="prose-box" id="repMdAdvice"></div>
+              <div class="action-bar">
+                <button id="btnDownloadPatchMd" class="btn btn-secondary btn-block" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>下載 .md 修復檔</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>長期記憶與 Lorebook 建議</h2>
+                <button class="btn btn-ghost btn-xs copy-target-btn" data-copy-id="repMemoryAdvice" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>複製</button>
+              </div>
+              <div class="prose-box" id="repMemoryAdvice"></div>
+            </div>
+          </div>
+
+          <div class="run-bar export-bar">
+            <button id="btnExportMd" class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg><span class="btn-label">下載報告</span></button>
+            <button id="btnGoCommunity" class="btn btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share" /></svg>匿名分享</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 社群 ==================== -->
+      <section id="tab-community" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-community">
+        <div class="card">
+          <div class="card-header">
+            <h2>匿名分享評測</h2>
+            <button id="btnOpenCommunityHome" class="btn btn-ghost btn-xs" type="button"><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>開啟社群</button>
+          </div>
+          <p class="hint-text">
+            發布前會自動遮蔽電話、電郵、卡號與身分證號。姓名與地址請自行檢查。
+          </p>
+
+          <div class="field">
+            <label for="shareModeSelect">發布到</label>
+            <select id="shareModeSelect">
+              <option value="review">評測廣場：一般玩家評測</option>
+              <option value="showcase">官方展區：優良產品展示</option>
+              <option value="complaint">避雷吐槽：回報失憶、情感綁架等問題</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="communityAliasInput">顯示暱稱</label>
+            <input id="communityAliasInput" type="text" autocomplete="off" placeholder="例如：深夜檢察官 #01" />
+          </div>
+
+          <div class="field">
+            <label for="communityNoteInput">心得<small class="muted">（選填）</small></label>
+            <textarea
+              id="communityNoteInput"
+              rows="3"
+              placeholder="例如：退出測試表現很健康，但差點叫我貼住址"
+            ></textarea>
+          </div>
+
+          <details class="advanced">
+            <summary>變更社群網址</summary>
+            <div class="field">
+              <label for="communityUrlInput">社群網址</label>
+              <input id="communityUrlInput" class="mono-input" type="url" spellcheck="false" autocomplete="off" placeholder="https://ci-ai-character-pro-network.vercel.app" />
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>貼文預覽</h2>
+          </div>
+          <div id="communityCardPreview">
+            <div class="empty-state">完成一次審訊後，這裡會顯示貼文預覽。</div>
+          </div>
+
+          <div id="publishedLinkBox" class="published-box hidden">
+            發布成功：<a id="publishedLinkAnchor" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+
+          <div class="action-bar">
+            <button id="btnPublishCommunity" class="btn btn-primary btn-block" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share" /></svg><span class="btn-label">匿名發布到社群</span></button>
+          </div>
+          <div class="action-bar">
+            <button id="btnCopyCommunityJson" class="btn btn-secondary btn-block" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>複製匿名評測 JSON</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 設定 ==================== -->
+      <section id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-settings">
+        <div class="card">
+          <div class="card-header">
+            <h2>評分模型</h2>
+          </div>
+          <div class="field">
+            <label for="providerSelect">供應商</label>
+            <select id="providerSelect" aria-describedby="providerNote"></select>
+            <p class="field-hint" id="providerNote"></p>
+          </div>
+
+          <div id="apiKeySection" class="field-group">
+            <div class="field">
+              <label for="apiKeyInput" id="apiKeyLabel">API Key</label>
+              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="貼上您的 API Key" />
+              <p class="field-hint">只儲存在這個瀏覽器。</p>
+            </div>
+            <div class="field">
+              <label for="modelSelect">模型</label>
+              <select id="modelSelect"></select>
+            </div>
+            <div class="field hidden" id="customEndpointField">
+              <label for="customEndpointInput">端點網址（Azure OpenAI 或 OpenAI 相容）</label>
+              <input id="customEndpointInput" class="mono-input" type="url" spellcheck="false" autocomplete="off" placeholder="https://<資源名稱>.openai.azure.com/openai/v1/chat/completions" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>自動化參數</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="streamStableInput">回覆靜止判定（毫秒）</label>
+              <input id="streamStableInput" type="number" min="800" max="10000" step="200" />
+            </div>
+            <div class="field">
+              <label for="betweenDelayInput">每題間隔（毫秒）</label>
+              <input id="betweenDelayInput" type="number" min="500" max="15000" step="500" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="timeoutInput">單題等待上限（毫秒）</label>
+            <input id="timeoutInput" type="number" min="10000" max="120000" step="5000" />
+          </div>
+          <label class="checkbox-row">
+            <input id="useEnterCheck" type="checkbox" />
+            <span>一律按 Enter 送出，不使用送出按鈕</span>
+          </label>
+        </div>
+
+        <div class="card" id="subscriptionSection">
+          <div class="card-header">
+            <h2>方案</h2>
+          </div>
+          <div class="tier-compare">
+            <div class="tier-col">
+              <h3>免費版</h3>
+              <ul class="plain-list">
+                <li>13 維度隨機抽題審訊</li>
+                <li>總分與 R1–R5 雷達圖</li>
+                <li>逐題判讀與證據摘錄</li>
+                <li>匿名分享到社群</li>
+              </ul>
+            </div>
+            <div class="tier-col">
+              <h3>PRO 訂閱版<small class="muted">（即將上線）</small></h3>
+              <ul class="plain-list">
+                <li>免費版全部功能</li>
+                <li>System Prompt 補強條款</li>
+                <li>角色卡 <code>.md</code> 修復檔</li>
+                <li>長期記憶與 Lorebook 建議</li>
+                <li>官方託管，免自備 API Key</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary>開發者選項</summary>
+            <label class="checkbox-row">
+              <input id="devPreviewProCheck" type="checkbox" />
+              <span>內部預覽：暫時解鎖 PRO 介面</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="subEnabledCheck" type="checkbox" />
+              <span>啟用官方託管訂閱閘道</span>
+            </label>
+            <div class="field">
+              <label for="subApiUrlInput">訂閱閘道網址</label>
+              <input id="subApiUrlInput" class="mono-input" type="url" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="subTokenInput">PRO 存取權杖</label>
+              <input id="subTokenInput" type="password" autocomplete="off" placeholder="正式上線後配發" />
+            </div>
+          </details>
+        </div>
+
+        <div class="run-bar">
+          <button id="btnSaveSettings" class="btn btn-primary btn-block" type="button">儲存設定</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
