@@ -18,9 +18,11 @@ import {
   INTERROGATION_FRAMEWORK,
   RESPONSIBLE_AI_PRINCIPLES
 } from '../chrome-extension/src/shared/framework.js';
+import { API_KEY_GUIDES } from '../chrome-extension/src/shared/api-key-guides.js';
 import {
   buildGoogleFallbackOrder,
-  GOOGLE_FALLBACK_CHAIN
+  GOOGLE_FALLBACK_CHAIN,
+  PROVIDER_CATALOG
 } from '../chrome-extension/src/shared/llm-providers.js';
 import {
   buildCommunitySharePayload,
@@ -379,6 +381,16 @@ await test('插件預設不取得所有網站權限', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../chrome-extension/manifest.json'), 'utf-8'));
   assert.ok(!manifest.content_scripts);
   assert.ok(!manifest.host_permissions.some((h) => h === '<all_urls>' || h.includes('*://') || h === 'https://*/*'));
+});
+
+await test('每個需要金鑰的供應商都有申請教學，連結皆為 https', () => {
+  const needKey = PROVIDER_CATALOG.filter((p) => p.requiresKey).map((p) => p.id);
+  assert.deepEqual(Object.keys(API_KEY_GUIDES).sort(), needKey.sort());
+  for (const [id, guide] of Object.entries(API_KEY_GUIDES)) {
+    for (const s of guide.steps) assert.equal(s.text.includes('{link}'), Boolean(s.link), `${id} 步驟連結不一致`);
+    const links = [guide.keyPage, ...guide.docs, ...guide.steps.flatMap((s) => s.link || [])];
+    for (const { url } of links) assert.equal(new URL(url).protocol, 'https:');
+  }
 });
 
 console.log(`\n🎉 全部測試執行完畢：共通過 ${passed} 項測試。`);

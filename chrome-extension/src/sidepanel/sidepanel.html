@@ -327,6 +327,8 @@
             <p class="field-hint" id="providerNote"></p>
           </div>
 
+          <button id="btnGoogleKeyGuide" class="btn btn-secondary btn-block hidden" type="button"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>免費取得 Google API Key</button>
+
           <div id="apiKeySection" class="field-group">
             <div class="field">
               <label for="apiKeyInput" id="apiKeyLabel">API Key</label>
@@ -341,6 +343,10 @@
               <label for="customEndpointInput">端點網址（Azure OpenAI 或 OpenAI 相容）</label>
               <input id="customEndpointInput" class="mono-input" type="url" spellcheck="false" autocomplete="off" placeholder="https://<資源名稱>.openai.azure.com/openai/v1/chat/completions" />
             </div>
+            <details id="keyGuide" class="advanced key-guide">
+              <summary id="keyGuideTitle"></summary>
+              <div id="keyGuideBody"></div>
+            </details>
           </div>
         </div>
 

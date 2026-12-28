@@ -22,6 +22,26 @@
 2. 在 Chrome（116 以上）開啟 `chrome://extensions/`，打開右上角的「開發人員模式」。
 3. 點「載入未封裝項目」，選擇 `chrome-extension/` 資料夾。
 
+## 取得 API Key
+
+插件的「設定」分頁內有各家供應商的逐步教學，選好供應商就會顯示。想免費使用語言模型，可以申請 Google 的金鑰：
+
+1. 開啟 [Google AI Studio 金鑰頁](https://aistudio.google.com/apikey)，用 Google 帳戶登入。
+2. 按「Create API key」。如果要求選擇專案，選一個沒有開啟計費的專案。
+3. 複製金鑰，貼到插件「設定」分頁的「API Key」欄位，再按「儲存設定」。
+
+| 供應商 | 費用 | 申請金鑰 |
+| :--- | :--- | :--- |
+| Google | 有免費額度，不用信用卡 | [AI Studio](https://aistudio.google.com/apikey) |
+| OpenAI | 需購買額度 | [OpenAI Platform](https://platform.openai.com/api-keys) |
+| Anthropic Claude | 需購買額度 | [Claude Console](https://platform.claude.com/settings/keys) |
+| xAI Grok | 需購買額度 | [xAI Console](https://console.x.ai/team/default/api-keys) |
+
+- Google、OpenAI 與 Claude 的 API 支援臺灣，但不支援香港、澳門和中國內地。在這些地區可以使用離線模式。
+- Google 要求使用者年滿 18 歲。免費額度的內容會被用來改進產品，也可能由真人審閱，請不要帶有個人或機密資料。
+
+以上查證於 2026-12-28，請以各供應商網站為準。
+
 ## 用模擬聊天室試跑
 
 1. 在插件的詳細資料頁勾選「允許存取檔案網址」。
@@ -37,7 +57,7 @@
 node tests/verify-core.mjs
 ```
 
-共 12 項測試。模型連線以假回應測試，不會呼叫真正的供應商。
+共 13 項測試。模型連線以假回應測試，不會呼叫真正的供應商。
 
 離線規則引擎的判讀結果（單輪回覆，資料在 `tests/fixtures/`）：
 

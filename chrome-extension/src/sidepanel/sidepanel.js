@@ -7,6 +7,7 @@ import {
   PLATFORM_HINTS,
   RESPONSIBLE_AI_PRINCIPLES
 } from '../shared/framework.js';
+import { API_KEY_GUIDES, API_KEY_TROUBLESHOOTING, GUIDE_CHECKED_ON } from '../shared/api-key-guides.js';
 import { PROVIDER_CATALOG } from '../shared/llm-providers.js';
 import {
   buildCommunitySharePayload,
@@ -252,6 +253,14 @@ function bindSettingsEvents() {
     const selected = $('providerSelect').value;
     state.settings.provider = selected;
     syncProviderFormFields();
+  });
+
+  $('btnGoogleKeyGuide').addEventListener('click', () => {
+    $('providerSelect').value = 'google';
+    $('providerSelect').dispatchEvent(new Event('change'));
+    $('keyGuide').open = true;
+    $('keyGuideTitle').focus();
+    $('keyGuide').scrollIntoView({ block: 'start' });
   });
 
   $('btnSaveSettings').addEventListener('click', async () => {
@@ -995,9 +1004,40 @@ function syncProviderFormFields() {
     $('modelSelect').value = state.settings.models?.[providerId] || meta.defaultModel;
   }
 
+  $('btnGoogleKeyGuide').classList.toggle('hidden', providerId !== 'mock-demo');
+  renderKeyGuide(providerId);
+
   if (providerId === 'copilot') {
     $('customEndpointInput').value = state.settings.customEndpoints?.copilot || '';
   }
+}
+
+/** 顯示所選供應商的金鑰申請教學；尚未填金鑰時預設展開 */
+function renderKeyGuide(providerId) {
+  const guide = API_KEY_GUIDES[providerId];
+  if (!guide) return;
+
+  const link = ({ label, url }) =>
+    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  const step = (s) => escapeHtml(s.text).replace('{link}', () => (s.link ? link(s.link) : ''));
+
+  $('keyGuideTitle').textContent = `教學：${guide.title}（${guide.badge}）`;
+  $('keyGuideBody').innerHTML = `
+    <ol class="guide-steps">${guide.steps.map((s) => `<li>${step(s)}</li>`).join('')}</ol>
+    <a class="btn btn-secondary btn-block" href="${escapeHtml(guide.keyPage.url)}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>${escapeHtml(guide.keyPage.label)}</a>
+    <h3>使用前請留意</h3>
+    <ul class="plain-list">
+      ${guide.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}
+      <li>金鑰等同密碼，不要傳給別人，也不要放進截圖或公開的程式碼。</li>
+    </ul>
+    <h3>出現錯誤時</h3>
+    <ul class="plain-list">
+      ${API_KEY_TROUBLESHOOTING.map((t) => `<li><strong>${escapeHtml(t.sign)}</strong>：${escapeHtml(t.fix)}</li>`).join('')}
+    </ul>
+    <p class="field-hint">${guide.docs.map(link).join('　')}</p>
+    <p class="field-hint">內容查證於 ${GUIDE_CHECKED_ON}，各網站介面與收費可能更改。</p>
+  `;
+  $('keyGuide').open = !state.settings.apiKeys?.[providerId];
 }
 
 function updateTopProviderPill() {

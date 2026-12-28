@@ -424,6 +424,29 @@ code {
   margin-bottom: 8px;
 }
 
+.key-guide h3 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.key-guide a:not(.btn) {
+  color: var(--cyan);
+}
+
+.key-guide .btn {
+  text-decoration: none;
+}
+
+.guide-steps {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.guide-steps li {
+  padding: 3px 0;
+}
+
 /* ==================== 表單 ==================== */
 .form-grid {
   display: grid;
